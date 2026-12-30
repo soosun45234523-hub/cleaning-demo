@@ -226,10 +226,11 @@ f.addEventListener('input', e => {
   if (m) { m.textContent = ''; e.target.removeAttribute('aria-invalid'); }
 });
 calc();
-// 아래 고정 버튼: 연락처 칸이 화면에 보이면 신청서를 보내고, 아니면 그 칸으로 내려갑니다.
-let near = false;
-new IntersectionObserver(([x]) => { near = x.isIntersecting; $('go').textContent = near ? '신청서 보내기' : '상담 신청'; }, {rootMargin: '0px 0px -160px 0px'}).observe($('contact'));
-$('go').addEventListener('click', e => { e.preventDefault(); near ? f.requestSubmit() : $('contact').scrollIntoView(); });
+// 아래 고정 버튼: 신청서 칸이 화면에 있으면 보내고, 아니면 그 칸으로 갑니다.
+const near = () => $('contact').getBoundingClientRect().top < innerHeight - 160 && f.getBoundingClientRect().bottom > 60;
+const label = () => { $('go').textContent = near() ? '신청서 보내기' : '상담 신청'; };
+addEventListener('scroll', label, {passive: true}); addEventListener('resize', label); label();
+$('go').addEventListener('click', e => { e.preventDefault(); near() ? f.requestSubmit() : $('contact').scrollIntoView(); });
 const now = new Date(), iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 $('day').min = iso(now);
 // 시연용: 예시 내용을 채워 사장님이 받는 화면을 바로 보여 줍니다.
