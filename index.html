@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>입주청소 예약 페이지 시연</title>
+<meta name="description" content="입주·이사청소 업체용 예약 페이지의 시연 화면입니다. 실제 업체가 아닙니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="평수만 넣으면 예상 금액이 나오는 예약 페이지">
+<meta property="og:description" content="입주·이사청소 업체용 시연 화면입니다. 실제 업체가 아니며 입력한 내용은 저장되지 않습니다.">
+<meta property="og:url" content="https://soosun45234523-hub.github.io/cleaning-demo/">
+<meta property="og:image" content="https://soosun45234523-hub.github.io/cleaning-demo/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 고무장갑의 노랑과 타일 줄눈에서 가져온 화면 */
+:root{--glove:#ffd02b;--ink:#17201f;--sub:#53605e;--grout:#cfd8d6;--tile:#eef3f2;--wrap:1140px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,"Malgun Gothic",sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #0b63ce;outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.demo{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--grout)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:20px;font-weight:800;color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:6px;background:var(--glove);font-weight:800;text-decoration:none;color:var(--ink);cursor:pointer}
+.btn:hover{background:#f5c200}
+header .btn{min-height:44px;padding:0 18px}
+section{padding:80px 0}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.18;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(26px,3.2vw,38px);line-height:1.25;letter-spacing:-.025em;font-weight:800}
+.sub{color:var(--sub)}
+
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+.hero .sub{font-size:19px;margin:18px 0 28px;max-width:30em}
+.plan{display:grid;gap:8px;padding:8px;background:var(--ink);border-radius:10px;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:62px 110px 96px 110px;grid-template-areas:"bal bal bal" "liv liv main" "liv liv bath" "kit ent small"}
+.plan button{border:0;border-radius:3px;background:#fff;font-weight:700;cursor:pointer;padding:8px;transition:background .15s}
+.plan button:hover{background:var(--tile)}
+.plan button[aria-pressed=true]{background:var(--glove)}
+.room{margin-top:16px;min-height:118px}
+.room h2{font-size:20px;letter-spacing:0}
+.room ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;margin-top:6px;color:var(--sub);font-size:16px}
+
+.quote{background:var(--tile)}
+.quote .wrap{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:start}
+form{display:grid;gap:26px;margin-top:28px}
+label,legend{font-weight:700;display:block;margin-bottom:8px;padding:0}
+fieldset{border:0;min-width:0}
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select{width:100%;min-height:52px;padding:10px 14px;border:1px solid #84928f;border-radius:6px;background:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.size{display:flex;justify-content:space-between;align-items:baseline}
+.size output{font-size:26px;font-weight:800}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;margin:0;background:#fff;border:1px solid #84928f;border-radius:6px;font-weight:600;cursor:pointer}
+.pick label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick input,.ok input{width:20px;height:20px;accent-color:var(--ink);flex:none;margin:0}
+.ok{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;margin:0}
+.err{color:#b3261e;font-size:15px}.err:empty{display:none}
+.bill{position:sticky;top:88px;background:#fff;border-radius:10px;padding:26px}
+.bill dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:16px 0;color:var(--sub)}
+.bill dd{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.total{border-top:2px solid var(--ink);padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.total strong{font-size:30px;font-variant-numeric:tabular-nums}
+.bill small{display:block;margin-top:12px;color:var(--sub);font-size:14px}
+
+#owner{background:var(--glove);outline:0}
+#owner[hidden]{display:none}
+.inbox{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;margin-top:28px}
+.card{background:#fff;border-radius:10px;padding:22px;min-width:0}
+.card h3{font-size:17px;margin-bottom:12px}
+.card pre{margin:0;font:inherit;white-space:pre-wrap;font-size:16px}
+.sheet{overflow-x:auto}
+.sheet table{border-collapse:collapse;font-size:15px;white-space:nowrap}
+.sheet td,.sheet th{border:1px solid var(--grout);padding:9px 12px;text-align:left}
+.sheet th{background:var(--tile)}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:32px;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-size:19px}.steps b:before{content:counter(s) ". "}
+.steps span{color:var(--sub)}
+.rules{background:var(--tile)}
+.rules .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:48px}
+details{border-bottom:1px solid #b9c5c2}
+summary{padding:18px 0;font-weight:700;cursor:pointer}
+details p{padding-bottom:18px;color:var(--sub)}
+footer{padding:36px 0;font-size:15px;color:var(--sub)}
+.bar{display:none}
+@media (max-width:860px){
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ header .btn{display:none}
+ header .wrap{height:56px}
+ section{padding:56px 0}.hero{padding:32px 0 48px}
+ .hero .wrap,.quote .wrap,.inbox,.rules .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+ .hero .sub{font-size:17px;margin:12px 0 20px}
+ .hero .btn{display:none}
+ .plan{grid-template-rows:48px 84px 72px 84px}
+ .steps{grid-template-columns:1fr 1fr}
+ .bill{position:static}
+ .bar{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--grout)}
+ .bar span{font-size:14px;color:var(--sub);line-height:1.3}.bar strong{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+}
+@media (max-width:480px){.room ul,.steps,.row{grid-template-columns:1fr}.room{min-height:200px}}
+</style>
+</head>
+<body>
+<p class="demo">시연용 화면입니다. 실제 업체가 아니며 가격은 예시이고, 입력한 내용은 저장되지 않습니다.</p>
+<header><div class="wrap"><a class="logo" href="#top">○○입주청소</a><a class="btn" href="#quote">예상 금액 보기</a></div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>짐 들어오기 전에 방마다 끝내는 청소</h1>
+    <p class="sub">평면도에서 방을 눌러 보세요. 어디를 어떻게 닦는지 미리 확인하고, 평수만 넣으면 예상 금액이 나옵니다.</p>
+    <a class="btn" href="#quote">예상 금액 보기</a>
+  </div>
+  <div>
+    <div class="plan" id="plan" role="group" aria-label="방별 청소 범위"></div>
+    <div class="room" aria-live="polite"><h2 id="rname"></h2><ul id="rlist"></ul></div>
+  </div>
+</div></section>
+
+<section class="quote" id="quote"><div class="wrap">
+  <div>
+    <h2>예상 금액과 예약 신청</h2>
+    <form id="f" novalidate>
+      <div><div class="size"><label for="py">공급 평수</label><output id="pyo" for="py"></output></div><input id="py" name="py" type="range" min="10" max="60" value="24"></div>
+      <fieldset><legend>집 상태</legend><div class="pick">
+        <label><input type="radio" name="state" value="신축 첫 입주">신축 첫 입주</label>
+        <label><input type="radio" name="state" value="이사 나간 집" checked>이사 나간 집</label>
+        <label><input type="radio" name="state" value="인테리어 공사 후">인테리어 공사 후</label></div></fieldset>
+      <fieldset><legend>추가로 필요한 것 (선택)</legend><div class="pick" id="opts"></div></fieldset>
+      <div class="row"><div><label for="area">지역</label><input id="area" name="area" placeholder="예: 부천시 중동" maxlength="40" aria-describedby="e-area"><p class="err" id="e-area"></p></div>
+      <div><label for="day">희망 날짜</label><input id="day" name="day" type="date" aria-describedby="e-day"><p class="err" id="e-day"></p></div></div>
+      <div class="row"><div><label for="who">이름</label><input id="who" name="who" autocomplete="off" maxlength="20" aria-describedby="e-who"><p class="err" id="e-who"></p></div>
+      <div><label for="tel">연락처</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="off" placeholder="010-0000-0000" maxlength="16" aria-describedby="e-tel"><p class="err" id="e-tel"></p></div></div>
+      <div><label class="ok"><input type="checkbox" id="ok" aria-describedby="e-ok">예약 상담을 위한 개인정보 수집에 동의합니다</label><p class="err" id="e-ok"></p></div>
+      <button class="btn" type="submit">예약 신청하기</button>
+    </form>
+  </div>
+  <aside class="bill" aria-label="예상 금액">
+    <h2 style="font-size:20px">예상 금액</h2>
+    <dl id="lines"></dl>
+    <div class="total"><span>합계</span><strong id="sum"></strong></div>
+    <small>예시 단가로 계산한 금액입니다. 실제 페이지에서는 업체의 단가를 넣습니다.</small>
+  </aside>
+</div></section>
+
+<section id="owner" hidden tabindex="-1"><div class="wrap">
+  <h2>사장님께는 이렇게 도착합니다</h2>
+  <p>신청이 들어오면 메일로 알림이 오고, 구글 시트에 한 줄씩 쌓입니다.</p>
+  <div class="inbox"><div class="card"><h3 id="mt"></h3><pre id="mb"></pre></div>
+  <div class="card"><h3>예약 시트</h3><div class="sheet" tabindex="0" role="region" aria-label="예약 시트 예시"><table id="tb"></table></div></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>신청하고 나면</h2>
+  <ol class="steps"><li><b>전화 확인</b><span>주소와 집 상태를 확인하고 금액을 확정합니다.</span></li><li><b>방문 청소</b><span>위 평면도의 범위대로 방마다 진행합니다.</span></li><li><b>함께 확인</b><span>끝난 뒤 고객과 방을 돌며 확인합니다.</span></li><li><b>결제</b><span>확인이 끝나면 확정한 금액을 결제합니다.</span></li></ol>
+</div></section>
+
+<section class="rules"><div class="wrap">
+  <h2>금액이 달라지는 경우를 먼저 알려 드립니다</h2>
+  <div>
+    <details open><summary>짐이 남아 있어요</summary><p>짐을 옮기며 청소하면 시간이 더 걸려 전화로 금액을 다시 정합니다.</p></details>
+    <details><summary>곰팡이나 스티커 자국이 심해요</summary><p>사진을 보내 주시면 가능한 범위와 추가 금액을 청소 전에 알려 드립니다.</p></details>
+    <details><summary>날짜를 바꿔야 해요</summary><p>변경 규정은 업체마다 다르므로 실제 페이지에는 사장님이 정한 규정을 넣습니다.</p></details>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">입주·이사청소 업체용 예약 페이지 시연 화면입니다. 실제 페이지에는 상호, 대표자, 사업자등록번호, 개인정보처리방침이 들어갑니다.</div></footer>
+<div class="bar"><span>예상 금액<strong id="sum2"></strong></span><a class="btn" href="#quote" id="go">예약 신청</a></div>
+
+<script>
+// 업체에 맞게 바꾸는 값: 단가와 방별 청소 범위 (모두 예시)
+const RATE = {'신축 첫 입주': 13000, '이사 나간 집': 14000, '인테리어 공사 후': 17000}, MIN = 200000;
+const OPTS = {'베란다 확장부 창틀': 30000, '에어컨 1대 분해': 80000, '냉장고 안쪽': 40000};
+const ROOMS = {
+  bal: ['베란다', ['창틀과 레일 먼지', '바닥 배수구', '난간 안쪽', '수전 물때']],
+  liv: ['거실', ['창문 안쪽과 창틀', '바닥과 걸레받이', '조명 커버 겉면', '콘센트와 스위치']],
+  main: ['안방', ['붙박이장 안쪽', '문틀과 손잡이', '창틀과 레일', '바닥 모서리']],
+  bath: ['욕실', ['타일과 줄눈', '수전 물때', '배수구 트랩', '환풍기 겉면']],
+  kit: ['주방', ['싱크대 상·하부장', '후드 겉면 기름때', '배수구와 싱크볼', '타일 벽']],
+  ent: ['현관', ['신발장 안쪽', '바닥 타일', '현관문 안쪽', '센서등 커버']],
+  small: ['작은방', ['창틀과 레일', '문틀과 손잡이', '바닥과 걸레받이', '수납장 안쪽']]
+};
+const $ = i => document.getElementById(i), won = n => n.toLocaleString('ko-KR') + '원', f = $('f');
+
+for (const k in ROOMS) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.style.gridArea = k; b.textContent = ROOMS[k][0];
+  b.onclick = () => room(k); b.dataset.k = k; $('plan').append(b);
+}
+function room(k) {
+  for (const b of $('plan').children) b.setAttribute('aria-pressed', b.dataset.k === k);
+  $('rname').textContent = ROOMS[k][0];
+  $('rlist').replaceChildren(...ROOMS[k][1].map(t => Object.assign(document.createElement('li'), {textContent: t})));
+}
+room('bath');
+
+for (const o in OPTS) {
+  const l = document.createElement('label'), i = Object.assign(document.createElement('input'), {type: 'checkbox', name: 'opt', value: o});
+  l.append(i, o); $('opts').append(l);
+}
+function calc() {
+  const py = +$('py').value, st = f.elements.state.value, picked = [...f.querySelectorAll('[name=opt]:checked')].map(i => i.value);
+  const base = Math.max(MIN, py * RATE[st]);
+  const lines = [[st + ' ' + py + '평', base], ...picked.map(o => [o, OPTS[o]])], total = lines.reduce((a, l) => a + l[1], 0);
+  $('pyo').textContent = py + '평';
+  $('lines').replaceChildren(...lines.flatMap(([a, b]) => [Object.assign(document.createElement('dt'), {textContent: a}), Object.assign(document.createElement('dd'), {textContent: won(b)})]));
+  $('sum').textContent = $('sum2').textContent = won(total);
+  return {py, st, picked, total};
+}
+f.addEventListener('input', calc); calc();
+const now = new Date(), iso = d => new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$('day').min = iso(now);
+
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = n => $(n).value.trim(), er = {
+    area: v('area') ? '' : '지역을 적어 주세요.', day: v('day') ? '' : '날짜를 골라 주세요.', who: v('who') ? '' : '이름을 적어 주세요.',
+    tel: /^0\d{8,10}$/.test(v('tel').replace(/\D/g, '')) ? '' : '연락처를 다시 확인해 주세요.', ok: $('ok').checked ? '' : '동의가 필요합니다.'};
+  let first;
+  for (const n in er) { $('e-' + n).textContent = er[n]; $(n).setAttribute('aria-invalid', !!er[n]); if (er[n] && !first) first = $(n); }
+  if (first) return first.focus();
+  const q = calc(), opt = q.picked.join(', ') || '없음';
+  $('mt').textContent = '[새 예약] ' + v('who') + ' · ' + q.py + '평 · ' + v('day');
+  $('mb').textContent = ['이름: ' + v('who'), '연락처: ' + v('tel'), '지역: ' + v('area'), '집: ' + q.st + ' ' + q.py + '평', '추가: ' + opt, '예상 금액: ' + won(q.total)].join('\n');
+  const cells = (t, a) => { const r = document.createElement('tr'); for (const x of a) r.append(Object.assign(document.createElement(t), {textContent: x})); return r; };
+  $('tb').replaceChildren(cells('th', ['접수 시각', '이름', '연락처', '지역', '집', '추가', '희망 날짜', '예상 금액', '상태']),
+    cells('td', [new Date().toLocaleString('ko-KR', {dateStyle: 'short', timeStyle: 'short'}), v('who'), v('tel'), v('area'), q.st + ' ' + q.py + '평', opt, v('day'), won(q.total), '신규']));
+  $('owner').hidden = false; $('owner').scrollIntoView(); $('owner').focus({preventScroll: true});
+});
+</script>
+</body>
+</html>
