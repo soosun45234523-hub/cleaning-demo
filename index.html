@@ -127,7 +127,7 @@ footer{padding:36px 0;font-size:15px;color:var(--sub)}
 <section class="quote" id="quote"><div class="wrap">
   <div>
     <h2>예상 금액과 예약 신청</h2>
-    <form id="f" novalidate>
+    <form id="f" novalidate onsubmit="return false">
       <div><div class="size"><label for="py">공급 평수</label><output id="pyo" for="py"></output></div><input id="py" name="py" type="range" min="10" max="60" value="24"></div>
       <fieldset><legend>집 상태</legend><div class="pick">
         <label><input type="radio" name="state" value="신축 첫 입주">신축 첫 입주</label>
@@ -208,7 +208,7 @@ for (const o in OPTS) {
 function calc() {
   const py = +$('py').value, st = f.elements.state.value, picked = [...f.querySelectorAll('[name=opt]:checked')].map(i => i.value);
   const base = Math.max(MIN, py * RATE[st]);
-  const lines = [[st + ' ' + py + '평', base], ...picked.map(o => [o, OPTS[o]])], total = lines.reduce((a, l) => a + l[1], 0);
+  const main = [st + ' ' + py + '평', base], lines = [main, ...picked.map(o => [o, OPTS[o]])], total = lines.reduce((a, l) => a + l[1], 0);
   $('pyo').textContent = py + '평';
   $('lines').replaceChildren(...lines.flatMap(([a, b]) => [Object.assign(document.createElement('dt'), {textContent: a}), Object.assign(document.createElement('dd'), {textContent: won(b)})]));
   $('sum').textContent = $('sum2').textContent = won(total);
